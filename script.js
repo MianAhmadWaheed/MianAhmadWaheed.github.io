@@ -183,3 +183,108 @@ if ("IntersectionObserver" in window) {
   }, {rootMargin: "-20% 0px -55% 0px"});
   navLinks.forEach(link => {const section = document.querySelector(link.hash); if (section) observer.observe(section);});
 }
+
+/* Local-only workflow simulations. No connections to external services. */
+const workflowExamples = {
+  leads: {
+    title: "Lead to CRM",
+    description: "Capture a new inquiry, qualify it, update your CRM and notify your team.",
+    steps: [["↳","Web form","New inquiry"],["✳","Classify lead","AI / rules"],["▤","Update CRM","HubSpot"],["↗","Notify team","Email / Slack"]],
+    logs: ["Trigger: sample inquiry from Acme Studio","Qualification: product development · high priority","CRM: sample lead record prepared","Notification: team message prepared"],
+    result: "✓ 4 steps completed in this simulation.\nSample output: a qualified lead, CRM record and team notification."
+  },
+  support: {
+    title: "AI support assistant",
+    description: "Receive a support request, find relevant knowledge, draft a response and route it for review.",
+    steps: [["↳","New ticket","Support inbox"],["▦","Retrieve context","Knowledge base"],["✳","Draft response","LLM agent"],["✓","Human review","Approval queue"]],
+    logs: ["Trigger: sample ticket — “How do I update billing?”","Retrieval: matched sample billing help article","AI step: template-based sample draft prepared","Review: response placed in a simulated approval queue"],
+    result: "✓ 4 steps completed in this simulation.\nSample output: a contextual draft ready for human review."
+  },
+  reporting: {
+    title: "Reporting automation",
+    description: "Collect business data, transform records, create a summary and prepare a scheduled report.",
+    steps: [["◷","Schedule","Daily trigger"],["▦","Collect data","APIs / database"],["{ }","Transform","Python / rules"],["↗","Send report","Email / dashboard"]],
+    logs: ["Trigger: sample daily schedule","Data: 3 mock sales entries loaded","Processing: sample totals calculated (12 + 8 + 5 = 25)","Report: daily summary prepared"],
+    result: "✓ 4 steps completed in this simulation.\nSample output: a daily operations report with a sample total of 25."
+  }
+};
+let activeWorkflow = "leads";
+let workflowRun = 0;
+let running = false;
+const workflowCanvas = document.getElementById("workflow-canvas");
+const runButton = document.getElementById("run-workflow");
+const executionLabel = document.getElementById("execution-label");
+const workflowOutput = document.getElementById("workflow-output");
+const workflowState = document.getElementById("workflow-state");
+const workflowOptions = [...document.querySelectorAll("[data-workflow]")];
+function renderWorkflow(key) {
+  workflowRun++;
+  activeWorkflow = key;
+  running = false;
+  workflowOptions.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.workflow === key)));
+  const item = workflowExamples[key];
+  document.getElementById("workflow-title").textContent = item.title;
+  document.getElementById("workflow-description").textContent = item.description;
+  workflowCanvas.replaceChildren();
+  item.steps.forEach(([icon, title, label], index) => {
+    if (index) {
+      const divider = document.createElement("span");divider.textContent="→";divider.className="workflow-connector";divider.setAttribute("aria-hidden","true");workflowCanvas.append(divider);
+    }
+    const step = document.createElement("div");step.className="workflow-node";
+    const symbol=document.createElement("span");symbol.className="workflow-node-icon";symbol.textContent=icon;symbol.setAttribute("aria-hidden","true");
+    const name=document.createElement("strong");name.textContent=title;
+    const detail=document.createElement("small");detail.textContent=label;
+    step.append(symbol,name,detail);workflowCanvas.append(step);
+  });
+  workflowState.textContent="Ready";executionLabel.textContent="Awaiting run";workflowOutput.textContent="Select Run demo to see a sample execution.";runButton.disabled=false;runButton.innerHTML='Run demo <span aria-hidden="true">▶</span>';
+}
+workflowOptions.forEach(button => button.addEventListener("click",()=>renderWorkflow(button.dataset.workflow)));
+runButton.addEventListener("click",async()=>{
+  if(running)return;
+  running=true;
+  const id=++workflowRun,item=workflowExamples[activeWorkflow],nodes=[...workflowCanvas.querySelectorAll(".workflow-node")],connectors=[...workflowCanvas.querySelectorAll(".workflow-connector")];
+  nodes.forEach(n=>n.classList.remove("running","completed"));connectors.forEach(n=>n.classList.remove("completed"));
+  workflowState.textContent="Running";executionLabel.textContent="Executing…";workflowOutput.textContent="Starting sample workflow…";runButton.disabled=true;runButton.textContent="Running…";
+  const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let lines=[];
+  for(let i=0;i<nodes.length;i++){
+    if(id!==workflowRun)return;
+    nodes[i].classList.add("running");
+    if(!reduce) await new Promise(resolve=>setTimeout(resolve,550));
+    if(id!==workflowRun)return;
+    nodes[i].classList.remove("running");nodes[i].classList.add("completed");if(connectors[i])connectors[i].classList.add("completed");
+    lines.push("✓ "+item.logs[i]);workflowOutput.textContent=lines.join("\n");
+  }
+  if(id!==workflowRun)return;
+  workflowState.textContent="Completed";executionLabel.textContent="Simulation successful";workflowOutput.textContent=lines.join("\n")+"\n\n"+item.result;runButton.disabled=false;runButton.innerHTML='Run again <span aria-hidden="true">↻</span>';running=false;
+});
+renderWorkflow("leads");
+
+/* Project brief: visitor controls sending through their own email or WhatsApp. */
+const briefDialog=document.getElementById("brief-dialog");
+const briefForm=document.getElementById("brief-form");
+const briefService=document.getElementById("brief-service");
+let briefTrigger;
+document.querySelectorAll("[data-start-project]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    briefTrigger=button;briefService.value=button.dataset.startProject;
+    briefDialog.showModal();document.body.style.overflow="hidden";briefService.focus();
+  });
+});
+briefDialog.querySelector(".dialog-close").addEventListener("click",()=>briefDialog.close());
+briefDialog.addEventListener("click",event=>{
+  if(event.target===briefDialog){const box=briefDialog.getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)briefDialog.close();}
+});
+briefDialog.addEventListener("close",()=>{
+  document.body.style.overflow="";if(briefTrigger)briefTrigger.focus({preventScroll:true});
+});
+briefForm.addEventListener("submit",event=>{
+  event.preventDefault();
+  const details=document.getElementById("brief-details").value.trim();
+  if(!details)return document.getElementById("brief-details").focus();
+  const subject="Project inquiry: "+briefService.value;
+  const message=["Hi Ahmad,","I’d like to discuss a project.","","Service: "+briefService.value,"Project stage: "+document.getElementById("brief-stage").value,"Timeline: "+document.getElementById("brief-timeline").value,"","Project details:",details].join("\n");
+  const channel=event.submitter?.value || "email";
+  if(channel==="whatsapp"){window.open("https://wa.me/923037105970?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");}
+  else {window.location.href="mailto:aw6065209@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(message);}
+});
