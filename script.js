@@ -11,7 +11,13 @@ const projects = {
       "Supported production delivery, validation, performance improvements, and client requirements."
     ],
     tags: ["Django", "Next.js", "PostgreSQL", "Stripe", "AWS S3", "REST APIs"],
-    live: "https://algarveconnect.pt/"
+    live: "https://algarveconnect.pt/",
+    screenshots: [
+      ["algarve-home.webp", "Algarve Connect website", "Public landing page and mobile app introduction"],
+      ["algarve-pioneer.webp", "Pioneer membership page", "Business onboarding and Pioneer membership"],
+      ["algarve-mobile.webp", "Algarve Connect mobile experience", "Mobile onboarding, local services and event discovery"],
+      ["algarve-community.webp", "Algarve Connect mobile community", "Service profiles, community groups and demo messaging"]
+    ]
   },
   idle: {
     type: "Backend engineering · Microservices",
@@ -23,7 +29,13 @@ const projects = {
       "Worked on staff management, earnings, loyalty rewards, payment flows, and financial and sales reporting.",
       "Supported role-based permissions, B2B catalogue operations, and SMS reminders via Twilio."
     ],
-    tags: ["Go", "Echo", "gRPC", "PostgreSQL", "Microservices", "Twilio"]
+    tags: ["Go", "Echo", "gRPC", "PostgreSQL", "Microservices", "Twilio"],
+    live: "https://www.idlehand.com/",
+    screenshots: [
+      ["idle-home.webp", "Idle Hand website", "Public marketplace and service discovery"],
+      ["idle-mobile.webp", "Idle Hand mobile booking", "Salon discovery, service selection and appointment scheduling"],
+      ["idle-payments.webp", "Idle Hand booking and payments", "Payment options and booking management"]
+    ]
   },
   visume: {
     type: "Full-stack engineering · Recruitment",
@@ -36,7 +48,12 @@ const projects = {
       "Integrated third-party services supporting core business functionality."
     ],
     tags: ["MongoDB", "Express.js", "React", "Node.js", "REST APIs", "JWT"],
-    live: "https://www.visumejobs.com/"
+    live: "https://www.visumejobs.com/",
+    screenshots: [
+      ["visume-home.webp", "Visume website", "Job seeker landing page and app preview"],
+      ["visume-employer.webp", "Visume employer experience", "Employer landing page with the AI concierge interface"],
+      ["visume-mobile.webp", "Visume mobile app", "Hospitality profiles, job listings and recruitment experience"]
+    ]
   },
   orlee: {
     type: "Applied AI · Knowledge retrieval",
@@ -94,7 +111,67 @@ filterButtons.forEach(button => {
 });
 
 const dialog = document.getElementById("project-dialog");
+const gallery = document.getElementById("project-gallery");
+const galleryImage = document.getElementById("gallery-image");
+const galleryCount = document.getElementById("gallery-count");
+const galleryCaption = document.getElementById("gallery-caption");
+const galleryFull = document.getElementById("gallery-full");
+const galleryThumbs = document.getElementById("gallery-thumbs");
+const galleryPrev = document.getElementById("gallery-prev");
+const galleryNext = document.getElementById("gallery-next");
+let activeScreens = [], activeScreenIndex = 0;
 let dialogTrigger;
+function showScreenshot(index) {
+  if (!activeScreens.length) return;
+  activeScreenIndex = (index + activeScreens.length) % activeScreens.length;
+  const [filename, alt, caption] = activeScreens[activeScreenIndex];
+  const src = "assets/projects/" + filename;
+  galleryImage.src = src;
+  galleryImage.alt = alt;
+  galleryFull.href = src;
+  galleryFull.setAttribute("aria-label", "View full-size screenshot: " + alt);
+  galleryCount.textContent = (activeScreenIndex + 1) + " / " + activeScreens.length;
+  galleryCaption.textContent = caption;
+  Array.from(galleryThumbs.children).forEach((button, i) => {
+    button.setAttribute("aria-pressed", String(i === activeScreenIndex));
+  });
+}
+function setupGallery(project) {
+  activeScreens = project.screenshots || [];
+  gallery.hidden = !activeScreens.length;
+  dialog.classList.toggle("has-gallery", activeScreens.length > 0);
+  galleryThumbs.replaceChildren();
+  if (!activeScreens.length) {
+    galleryImage.removeAttribute("src");
+    galleryImage.alt = "";
+    galleryFull.removeAttribute("href");
+    return;
+  }
+  activeScreens.forEach(([filename, alt], i) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "gallery-thumb";
+    button.setAttribute("aria-label", "View screenshot " + (i + 1) + ": " + alt);
+    button.setAttribute("aria-pressed", "false");
+    const img = document.createElement("img");
+    img.src = "assets/projects/" + filename;
+    img.alt = "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    button.appendChild(img);
+    button.addEventListener("click", () => showScreenshot(i));
+    galleryThumbs.appendChild(button);
+  });
+  galleryPrev.hidden = galleryNext.hidden = activeScreens.length < 2;
+  showScreenshot(0);
+}
+galleryPrev.addEventListener("click", () => showScreenshot(activeScreenIndex - 1));
+galleryNext.addEventListener("click", () => showScreenshot(activeScreenIndex + 1));
+gallery.addEventListener("keydown", event => {
+  if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+  event.preventDefault();
+  showScreenshot(activeScreenIndex + (event.key === "ArrowRight" ? 1 : -1));
+});
 function openProject(key, trigger) {
   const project = projects[key];
   if (!project) return;
@@ -102,6 +179,7 @@ function openProject(key, trigger) {
   document.getElementById("dialog-type").textContent = project.type;
   document.getElementById("dialog-title").textContent = project.title;
   document.getElementById("dialog-summary").textContent = project.summary;
+  setupGallery(project);
   const contributions = document.getElementById("dialog-contributions");
   contributions.replaceChildren(...project.contributions.map(text => {
     const li = document.createElement("li"); li.textContent = text; return li;
@@ -121,6 +199,7 @@ function openProject(key, trigger) {
   contact.href = "#contact"; contact.className = "button secondary"; contact.textContent = "Discuss my work ↗";
   contact.addEventListener("click", () => dialog.close()); links.appendChild(contact);
   dialog.showModal();
+  dialog.scrollTop = 0;
   document.body.style.overflow = "hidden";
   dialog.querySelector(".dialog-close").focus();
 }

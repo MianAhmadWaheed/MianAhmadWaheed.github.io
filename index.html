@@ -41,7 +41,7 @@
           <button class="button primary" type="button" data-start-project="Not sure yet">Start a project <span aria-hidden="true">↗</span></button>
           <a class="button secondary" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="hero-meta"><span>Pakistan · Working remotely</span><span class="meta-divider"></span><a href="https://github.com/MianAhmadWaheed" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/424ahmadwaheed/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="mailto:aw6065209@gmail.com?subject=Resume%20request">Request CV ↗</a></div>
+        <div class="hero-meta"><span>Pakistan · Working remotely</span><span class="meta-divider"></span><a href="https://github.com/MianAhmadWaheed" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/424ahmadwaheed/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="upwork-meta" href="https://www.upwork.com/freelancers/~01ace3490bfa3931e2?mp_source=share" target="_blank" rel="noopener">Upwork ↗</a><a href="mailto:aw6065209@gmail.com?subject=Resume%20request">Request CV ↗</a></div>
       </div>
       <figure class="hero-visual portrait">
         <img class="hero-portrait" src="assets/ahmad-waheed.webp" width="1024" height="1024" alt="Portrait of Ahmad Waheed" fetchpriority="high" decoding="async">
@@ -113,7 +113,7 @@
       <div class="automation-cta"><p>Have a manual workflow that could be automated?</p><button class="text-button" type="button" data-start-project="Business workflow automation">Let’s map it out <span aria-hidden="true">↗</span></button></div>
     </section>
     <section id="work" class="shell section work-section">
-      <div class="section-heading"><div><p class="eyebrow">Selected work</p><h2>Products I've helped build<span>.</span></h2></div><p>Explore real products, the technical decisions behind them, and what I contributed.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">Selected work</p><h2>Products I've helped build<span>.</span></h2></div><p>Explore real product screenshots, live projects, and the technical work I contributed to each platform.</p></div>
       <div class="filters" role="group" aria-label="Filter projects">
         <button type="button" data-filter="all" aria-pressed="true">All projects</button>
         <button type="button" data-filter="saas" aria-pressed="false">SaaS</button>
@@ -124,19 +124,24 @@
       <p id="filter-status" class="sr-only" aria-live="polite"></p>
       <div class="projects-grid">
         <article class="project-card" data-categories="saas backend mobile">
-          <div class="project-art algarve" aria-hidden="true">
-            <div class="art-top"><span>MARKETPLACE / PORTUGAL</span><span>01</span></div>
-            <div class="abstract-window"><div class="window-bar"><i></i><i></i><i></i><span>Algarve Connect</span></div><div class="market-layout"><div class="market-side"><i></i><i></i><i></i><i></i></div><div class="market-main"><strong>Local services.</strong><div class="market-tiles"><b>Services</b><b>Businesses</b><b>Offers</b></div><div class="mini-rows"><i></i><i></i></div></div></div></div>
-            <div class="art-tag">SaaS · illustrative system view</div>
-          </div>
+          <button type="button" class="project-art screenshot-cover algarve" data-project="algarve" aria-label="View Algarve Connect website and mobile welcoming screen and 4 screenshots">
+            <span class="cover-toolbar"><span class="cover-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>algarveconnect.pt</span><span class="cover-label">4 screenshots <span aria-hidden="true">↗</span></span></span>
+            <span class="cover-image"><img src="assets/projects/algarve-home.webp" alt="Algarve Connect website and mobile welcoming screen" width="1750" height="905" loading="lazy" decoding="async"></span>
+          </button>
           <div class="project-body"><div class="project-title"><h3>Algarve Connect</h3><span class="category">SaaS</span></div><p>Multi-service marketplace connecting people with local businesses and professionals in Portugal.</p><div class="tags"><span>Django</span><span>Next.js</span><span>PostgreSQL</span><span>Stripe</span><span>AWS S3</span></div><div class="card-actions"><button class="text-button" type="button" data-project="algarve">View case study <span aria-hidden="true">↗</span></button><a href="https://algarveconnect.pt/" target="_blank" rel="noopener">Live site ↗</a></div></div>
         </article>
-        <article class="project-card" data-categories="saas backend">
-          <div class="project-art idle" aria-hidden="true"><div class="art-top"><span>BUSINESS MANAGEMENT / MICROSERVICES</span><span>02</span></div><div class="service-map"><div class="service-gateway">API gateway</div><div class="map-line"></div><div class="service-grid"><div>Bookings</div><div>Business</div><div>Marketplace</div></div><div class="service-db">PostgreSQL · gRPC</div></div><div class="art-tag">Go services · illustrative architecture</div></div>
-          <div class="project-body"><div class="project-title"><h3>Idle Hand</h3><span class="category">Backend</span></div><p>Barbering marketplace and business platform with bookings, staff, loyalty, payments and B2B operations.</p><div class="tags"><span>Go</span><span>Echo</span><span>gRPC</span><span>PostgreSQL</span><span>Twilio</span></div><div class="card-actions"><button class="text-button" type="button" data-project="idle">View case study <span aria-hidden="true">↗</span></button></div></div>
+        <article class="project-card" data-categories="saas backend mobile">
+          <button type="button" class="project-art screenshot-cover idle" data-project="idle" aria-label="View Idle Hand public booking homepage and 3 screenshots">
+            <span class="cover-toolbar"><span class="cover-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>idlehand.com</span><span class="cover-label">3 screenshots <span aria-hidden="true">↗</span></span></span>
+            <span class="cover-image"><img src="assets/projects/idle-home.webp" alt="Idle Hand public booking homepage" width="1803" height="902" loading="lazy" decoding="async"></span>
+          </button>
+          <div class="project-body"><div class="project-title"><h3>Idle Hand</h3><span class="category">Backend</span></div><p>Barbering marketplace and business platform with bookings, staff, loyalty, payments and B2B operations.</p><div class="tags"><span>Go</span><span>Echo</span><span>gRPC</span><span>PostgreSQL</span><span>Twilio</span></div><div class="card-actions"><button class="text-button" type="button" data-project="idle">View case study <span aria-hidden="true">↗</span></button><a href="https://www.idlehand.com/" target="_blank" rel="noopener">Live site ↗</a></div></div>
         </article>
         <article class="project-card" data-categories="saas backend mobile">
-          <div class="project-art visume" aria-hidden="true"><div class="art-top"><span>HOSPITALITY / RECRUITMENT</span><span>03</span></div><div class="recruit-flow"><div class="recruit-card"><span>01</span><strong>Discover</strong><small>Browse roles</small></div><i>→</i><div class="recruit-card"><span>02</span><strong>Connect</strong><small>Shortlist talent</small></div><i>→</i><div class="recruit-card"><span>03</span><strong>Hire</strong><small>Interviews</small></div></div><div class="art-tag">Recruitment · illustrative workflow</div></div>
+          <button type="button" class="project-art screenshot-cover visume" data-project="visume" aria-label="View Visume hospitality recruitment website and mobile preview and 3 screenshots">
+            <span class="cover-toolbar"><span class="cover-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>visumejobs.com</span><span class="cover-label">3 screenshots <span aria-hidden="true">↗</span></span></span>
+            <span class="cover-image"><img src="assets/projects/visume-home.webp" alt="Visume hospitality recruitment website and mobile preview" width="1647" height="930" loading="lazy" decoding="async"></span>
+          </button>
           <div class="project-body"><div class="project-title"><h3>Visume</h3><span class="category">Full stack</span></div><p>Recruitment web and mobile platform connecting restaurants with chefs and hospitality professionals.</p><div class="tags"><span>MongoDB</span><span>Express.js</span><span>React</span><span>Node.js</span></div><div class="card-actions"><button class="text-button" type="button" data-project="visume">View case study <span aria-hidden="true">↗</span></button><a href="https://www.visumejobs.com/" target="_blank" rel="noopener">Live site ↗</a></div></div>
         </article>
         <article class="project-card" data-categories="ai backend">
@@ -188,13 +193,22 @@
     </section>
     <section id="contact" class="shell section contact-section">
       <div class="contact-panel"><div><p class="eyebrow"><span class="status-dot"></span> Let’s connect</p><h2>Have something<br>worth building<span>?</span></h2><p>Tell me what you're trying to build or automate. I’m open to freelance projects, long-term collaborations and remote engineering roles.</p><div class="contact-recruiter"><a href="mailto:aw6065209@gmail.com?subject=Resume%20request">Recruiter? Request my résumé ↗</a></div></div>
-        <div class="contact-right"><button class="button primary" type="button" data-start-project="Not sure yet">Build a project brief <span aria-hidden="true">↗</span></button><a class="button secondary whatsapp-button" href="https://wa.me/923037105970?text=Hi%20Ahmad%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">Chat on WhatsApp <span aria-hidden="true">↗</span></a><div class="email-line"><a href="mailto:aw6065209@gmail.com">aw6065209@gmail.com</a><button id="copy-email" type="button" aria-label="Copy email address">Copy</button></div><p id="copy-status" class="sr-only" role="status"></p><div class="contact-social"><a href="https://www.linkedin.com/in/424ahmadwaheed/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/MianAhmadWaheed" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+        <div class="contact-right"><button class="button primary" type="button" data-start-project="Not sure yet">Build a project brief <span aria-hidden="true">↗</span></button><a class="button secondary whatsapp-button" href="https://wa.me/923037105970?text=Hi%20Ahmad%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">Chat on WhatsApp <span aria-hidden="true">↗</span></a><a class="button secondary upwork-button" href="https://www.upwork.com/freelancers/~01ace3490bfa3931e2?mp_source=share" target="_blank" rel="noopener">Hire me on Upwork <span aria-hidden="true">↗</span></a><div class="email-line"><a href="mailto:aw6065209@gmail.com">aw6065209@gmail.com</a><button id="copy-email" type="button" aria-label="Copy email address">Copy</button></div><p id="copy-status" class="sr-only" role="status"></p><div class="contact-social"><a href="https://www.linkedin.com/in/424ahmadwaheed/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/MianAhmadWaheed" target="_blank" rel="noopener">GitHub ↗</a></div></div>
       </div>
     </section>
   </main>
   <footer class="shell site-footer"><a class="wordmark" href="#home"><span class="monogram">aw<span>.</span></span><span class="wordmark-name">Ahmad Waheed</span></a><span>© <span id="year">2026</span> Ahmad Waheed</span><a href="#home">Back to top ↑</a></footer>
 
-  <dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-inner"><div class="dialog-top"><span id="dialog-type" class="eyebrow"></span><button class="dialog-close" type="button" aria-label="Close case study">×</button></div><h2 id="dialog-title"></h2><p id="dialog-summary" class="dialog-summary"></p><div class="dialog-section"><h3>My contributions</h3><ul id="dialog-contributions"></ul></div><div class="dialog-section"><h3>Technology</h3><div class="tags" id="dialog-tags"></div></div><div id="dialog-links" class="dialog-links"></div></div></dialog>
+  <dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-inner"><div class="dialog-top"><span id="dialog-type" class="eyebrow"></span><button class="dialog-close" type="button" aria-label="Close case study">×</button></div><h2 id="dialog-title"></h2><p id="dialog-summary" class="dialog-summary"></p><section class="project-gallery" id="project-gallery" aria-label="Project screenshot gallery" hidden>
+      <div class="gallery-heading"><h3>Product screenshots</h3><span id="gallery-count" class="gallery-count" aria-live="polite"></span></div>
+      <div class="gallery-stage">
+        <img id="gallery-image" alt="" decoding="async">
+        <button type="button" id="gallery-prev" class="gallery-arrow gallery-prev" aria-label="Previous screenshot">‹</button>
+        <button type="button" id="gallery-next" class="gallery-arrow gallery-next" aria-label="Next screenshot">›</button>
+      </div>
+      <div class="gallery-caption"><span id="gallery-caption" aria-live="polite"></span><a id="gallery-full" target="_blank" rel="noopener">Full size ↗</a></div>
+      <div class="gallery-thumbs" id="gallery-thumbs" aria-label="Choose a screenshot"></div>
+    </section><div class="dialog-section"><h3>My contributions</h3><ul id="dialog-contributions"></ul></div><div class="dialog-section"><h3>Technology</h3><div class="tags" id="dialog-tags"></div></div><div id="dialog-links" class="dialog-links"></div></div></dialog>
   <dialog id="brief-dialog" aria-labelledby="brief-title"><div class="dialog-inner brief-inner">
     <div class="dialog-top"><span class="eyebrow">Project inquiry</span><button class="dialog-close" type="button" aria-label="Close project brief">×</button></div>
     <h2 id="brief-title">Let’s build something<span>.</span></h2><p class="dialog-summary">Share a few details. I’ll help you figure out what comes next.</p>
