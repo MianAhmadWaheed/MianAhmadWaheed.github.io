@@ -523,3 +523,146 @@ dialog::backdrop {background:#182c425c;backdrop-filter:blur(5px)}
   .contact-panel h2{font-size:39px}
   .gallery-arrow{width:29px;height:32px}
 }
+
+/* Black, emerald and white — clean contrast without the original heavy gradients. */
+:root {
+  color-scheme:dark;
+  --bg:#101310;
+  --panel:#1a201b;
+  --panel-alt:#242d24;
+  --text:#f4f7f3;
+  --muted:#b4c0b5;
+  --border:#354238;
+  --accent:#a5eaa5;
+  --accent-2:#79c98e;
+  --dark:#132218;
+  --soft:#1c241e;
+  --blue-light:#263729;
+}
+body{background:var(--bg);color:var(--text)}
+.site-header{background:rgba(15,18,15,.97);border-color:#2b372d}
+.wordmark{color:#f4f7f3}
+.brand-mark{display:block;flex:none;width:44px;height:44px;border-radius:11px}
+.site-footer .brand-mark{width:35px;height:35px;border-radius:9px}
+nav a{color:#c0ccc0}
+nav a.active,nav a:hover{color:var(--accent)}
+nav .nav-resume,.primary{background:#a5eaa5;border-color:#a5eaa5;color:#14241a}
+nav .nav-resume:hover,.primary:hover{background:#c4f6c3;color:#14241a;border-color:#c4f6c3}
+.secondary{background:#191e19;border-color:#3c4a3d;color:#f4f7f3}
+.secondary:hover{background:#263a2a;border-color:#a5eaa5;color:#d3f5d1}
+.hero-intro,.hero-meta{color:#b4c0b5}
+.hero-visual.portrait{background:#203025;border:1px solid #3e5442;box-shadow:0 16px 44px #0004}
+.status-dot,.tiny-dot,.pulse-state i{background:#92dba0;box-shadow:0 0 0 4px #92dba018}
+.section-band{border-color:#28352b;background:#151a16}
+.band-work{background:#171d18;border-top-color:#324034}
+.band-automation{background:#111612;border-top-color:#354038}
+.band-about{background:#151e17;border-top-color:#354038}
+.band-process{background:#151c16;border-top-color:#354038}
+.band-contact{background:#0f1410;border-top-color:#354038}
+/* Fresh white interludes and surfaces keep the page visually separate and readable. */
+.band-services,.band-experience,.band-skills,.project-card,.automation-lab,.education-card,dialog {
+  color-scheme:light;
+  --bg:#f8faf7;
+  --panel:#fff;
+  --panel-alt:#eef4ee;
+  --text:#18251b;
+  --muted:#516251;
+  --border:#dce6dc;
+  --accent:#236841;
+  --accent-2:#367b51;
+  --dark:#fff;
+  --soft:#f1f5ef;
+  --blue-light:#eaf4ea;
+  color:var(--text);
+}
+.band-services,.band-experience,.band-skills{background:#f7f9f5;border-color:#e0e8de}
+.band-experience{background:#fff}
+.band-skills{background:#f9fbf8}
+.section-heading h2{color:var(--text)}
+.section-heading>p,.hero-description{color:var(--muted)}
+.filters button{color:#c2d0c3;border-color:#405242;background:#19221a}
+.filters button:hover{border-color:#a5eaa5;color:#eaf8e8}
+.filters button[aria-pressed=true]{color:#14241a;background:#a5eaa5;border-color:#a5eaa5}
+.project-card{background:#fff;border-color:#d3e0d3;box-shadow:0 5px 14px #0002}
+.project-card:hover{border-color:#8bc998;box-shadow:0 10px 26px #0002}
+.screenshot-cover,.cover-image{background:#e7ece6}
+.cover-toolbar{background:#edf3ed;color:#526753;border-color:#d3e0d4}
+.cover-dots i{background:#91a592}
+.category{background:#eef4ee;color:#46644b;border-color:#d6e4d7}
+.tags span{background:#f0f5ef;border-color:#dbe6d9;color:#46634c}
+.card-actions a{color:#506854}
+.card-actions a:hover,.text-button,.gallery-caption a{color:var(--accent)}
+/* Light illustrative diagrams, matching the visual system without altering real screenshots. */
+.orlee{background:#e6efe6;--art-text:#40634a;--art-line:#acc7b1}
+.rag-query,.rag-result,.rag-pair div{background:#f8faf7;color:#385a43}
+.rag-result{background:#d3e7d7}
+.rag-query span,.rag-pair small,.rag-result small,.rag-arrow{color:#507457}
+.wolf{background:#e8efe8;--art-text:#446251}
+.neighborhood{background:#edf1ed;--art-text:#4d6950}
+.community-phone{background:#f8faf8;border-color:#a9c2ab;box-shadow:0 6px 13px #354c3218}
+.phone-title span{color:#4d8c5c}
+.phone-bubble{background:#dcebdc}.phone-bubble.alt{background:#e8f0e8}
+.community-orbit{border-color:#a9c3ac}.community-orbit i{background:#8eb999;box-shadow:0 0 0 5px #8eb99925}
+.service-card,.service-card.service-featured,.service-card.service-ai,.service-card.service-automation{--accent:#236841;border-color:#dce6dc;background:#fff;color:#18251b;box-shadow:0 2px 7px #19381c05}
+.service-card:hover{border-color:#8ab598}
+.service-icon,.service-ai .service-icon,.service-automation .service-icon{background:#e5f1e4;color:#236841}
+.service-mini span{background:#f1f5ef;color:#48614b;border-color:#dce7dc}
+.service-action{border-color:#e0e8de}
+.automation-lab{background:#fff;border-color:#b7ccba;box-shadow:0 12px 35px #0003}
+.lab-toolbar,.lab-output,.lab-main{background:#fff;border-color:#dce6dc}
+.lab-dot{background:#e8f3e7;border-color:#d8e7d9}
+.lab-dot span{background:#30754a}
+.lab-state{background:#e8f3e7;border-color:#cddfce;color:#236841}
+.lab-sidebar{background:#f4f7f3;border-color:#dce6dc}
+.lab-label,.workflow-option,.workflow-option small{color:#506752}
+.workflow-option:hover{background:#edf5ec}
+.workflow-option[aria-pressed=true]{background:#e1f0e1;border-color:#a9c9ad;color:#1c5635}
+.workflow-option-icon{background:#dcecdc;color:#28683f}
+.lab-toolbox{border-color:#dbe6db}
+.mini-tools span{color:#4b654e;background:#fff;border-color:#d5e3d5}
+.workflow-canvas{background:linear-gradient(#90af9630 1px,transparent 1px),linear-gradient(90deg,#90af9630 1px,transparent 1px),#f4f7f3;background-size:22px 22px;border-color:#d6e4d7}
+.workflow-node{background:white;border-color:#d4e0d4;color:#213827}
+.workflow-node-icon{color:#3d7b51}
+.workflow-node.running{background:#e5f3e4;border-color:#78bf86;box-shadow:0 0 12px #78bf862a}
+.workflow-node.completed{background:#e2f1e1;border-color:#85be8f}
+.workflow-node.completed .workflow-node-icon,.workflow-connector.completed{color:#267449}
+.workflow-connector{color:#7c9c80}
+.lab-output{background:#f6f9f5}
+.lab-output-head{color:#1d3222;border-color:#dce6dc}
+.lab-output-head span,.lab-output pre{color:#376348}
+.automation-lab .primary,dialog .primary{background:#236841;border-color:#236841;color:#fff}
+.automation-lab .primary:hover,dialog .primary:hover{background:#194e30;border-color:#194e30;color:#fff}
+.timeline-point{border-color:#8caa8f}
+.timeline-point.current{box-shadow:0 0 0 4px #23684116}
+.role-current{background:#edf5ec;border-color:#c9dfca;color:#236841}
+.band-experience .tags span{background:#f1f5f0}
+.education-card{border-color:#cbdacb;background:#fff;box-shadow:none}
+.education-icon{background:#e7f1e6;color:#236841}
+.band-skills .skills-grid article{border-color:#d8e4d8}
+.process-grid article,.process-grid article:last-child{border-top-color:#364b39}
+.process-number{background:#253a2a;color:#a5eaa5}
+.contact-panel{background:#172b1d;border-color:#395c3f;color:#f4f7f3}
+.contact-panel h2{color:#f4f7f3}
+.contact-right .whatsapp-button,.contact-right .upwork-button{background:#1e3826;border-color:#557b5b;color:#bcecc0}
+.contact-right .whatsapp-button:hover,.contact-right .upwork-button:hover{background:#315037}
+.email-line{color:#c1d5c4}
+.email-line button{background:#203d29;color:#dcf6db;border-color:#557b5b}
+.site-footer{border-color:#2d3e30;color:#a9bca9}
+.site-footer .wordmark-name{color:#f4f7f3}
+dialog{background:#fff;border-color:#cbddcc;color:#18251b;box-shadow:0 25px 80px #080e08a0}
+dialog::backdrop{background:#101c12a0}
+.dialog-close{background:#edf4ec;border-color:#d4e3d4;color:#2d653e}
+.dialog-close:hover{background:#dcebdc}
+dialog .secondary{background:#fff;border-color:#c8ddc9;color:#224d32}
+dialog .secondary:hover{background:#e6f1e5;border-color:#236841;color:#236841}
+.project-gallery{background:#f2f7f1;border-color:#d7e6d6}
+.gallery-stage,.gallery-thumb{background:#e5ede5;border-color:#d0dfd1}
+.gallery-arrow{background:#fff;border-color:#dce5dc;color:#245f3b;box-shadow:0 2px 10px #12291625}
+.gallery-arrow:hover{background:#e0f0df;color:#236841}
+.brief-inner select,.brief-inner textarea{background:#f7faf6;border-color:#c6d9c7;color:#18251b}
+.brief-inner textarea::placeholder{color:#617761}
+@media(max-width:780px){
+  .nav-toggle{background:#202a21;border-color:#405242;color:#f4f7f3}
+  .nav-toggle span:not(.sr-only){background:#e8f0e8}
+  nav{background:#111812!important;border-color:#354238!important;box-shadow:0 10px 22px #0004}
+}
