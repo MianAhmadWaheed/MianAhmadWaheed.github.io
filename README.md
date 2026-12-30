@@ -23,3 +23,5 @@ Open http://localhost:8000 in a browser. No installation or build step is needed
 The automation explorer uses sample data only; it does not call external systems or LLM APIs. The project brief opens the visitor’s email app or WhatsApp with a pre-filled message; it never sends automatically.
 
 Published through GitHub Pages from the main branch. Previous versions remain available through Git history.
+
+Project screenshots supplied by Ahmad are stored in `assets/projects/` and displayed in the Algarve Connect, Idle Hand and Visume case-study galleries. Other project visuals remain labeled illustrations, not product screenshots.
