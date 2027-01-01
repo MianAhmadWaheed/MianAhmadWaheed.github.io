@@ -722,3 +722,16 @@ dialog .secondary:hover{background:#e6f1e5;border-color:#236841;color:#236841}
   .timeline-content{padding-left:23px}
   .timeline-date{font-size:12px}
 }
+
+/* Quick sequential word reveal keeps the hero introduction stable between loops. */
+.intro-word{display:inline-block;vertical-align:baseline}
+.intro-name{color:#a5eaa5;font-weight:700}
+@media(prefers-reduced-motion:no-preference){
+  .intro-word{animation:hero-word-reveal 5.2s cubic-bezier(.22,.65,.3,1) infinite both;animation-delay:calc(var(--word-index) * 60ms)}
+  .hero-intro:hover .intro-word{animation:none;opacity:1;transform:none}
+}
+@keyframes hero-word-reveal{
+  0%{opacity:0;transform:translateY(7px)}
+  3.5%,80%{opacity:1;transform:translateY(0)}
+  86%,100%{opacity:0;transform:translateY(-5px)}
+}
