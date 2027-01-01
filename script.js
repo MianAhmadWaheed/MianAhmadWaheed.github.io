@@ -367,3 +367,70 @@ briefForm.addEventListener("submit",event=>{
   if(channel==="whatsapp"){window.open("https://wa.me/923037105970?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");}
   else {window.location.href="mailto:aw6065209@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(message);}
 });
+
+/* Featured work carousel: shared case studies, manual and automatic rotation. */
+(() => {
+  const carousel = document.querySelector(".hero-showcase");
+  if (!carousel) return;
+  const slides = [...carousel.querySelectorAll(".showcase-slide")];
+  const dots = [...carousel.querySelectorAll("[data-slide]")];
+  const toggle = document.getElementById("showcase-play");
+  const count = document.getElementById("showcase-count");
+  const status = document.getElementById("showcase-status");
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let active = 0, timer = null, paused = motion.matches, hovering = false, visible = true;
+  function updateToggle() {
+    toggle.setAttribute("aria-label", paused ? "Play automatic slideshow" : "Pause automatic slideshow");
+    toggle.querySelector("span").textContent = paused ? "▶" : "Ⅱ";
+  }
+  function schedule() {
+    clearTimeout(timer);
+    timer = null;
+    if (!paused && !hovering && visible && !document.hidden && !dialog.open && !briefDialog.open) {
+      timer = setTimeout(() => { show(active + 1); schedule(); }, 5000);
+    }
+  }
+  function show(index, announce = false) {
+    const next = (index + slides.length) % slides.length;
+    if (next === active) return;
+    active = next;
+    slides.forEach((slide, i) => {
+      const selected = i === active;
+      slide.classList.toggle("is-active", selected);
+      slide.inert = !selected;
+      if (selected) slide.removeAttribute("aria-hidden");
+      else slide.setAttribute("aria-hidden", "true");
+      dots[i].setAttribute("aria-current", String(selected));
+    });
+    count.textContent = String(active + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
+    if (announce) status.textContent = slides[active].getAttribute("aria-label");
+  }
+  function choose(index) {
+    paused = true;
+    updateToggle();
+    show(index, true);
+    schedule();
+  }
+  document.getElementById("showcase-prev").addEventListener("click", () => choose(active - 1));
+  document.getElementById("showcase-next").addEventListener("click", () => choose(active + 1));
+  dots.forEach((dot, i) => dot.addEventListener("click", () => choose(i)));
+  toggle.addEventListener("click", () => { paused = !paused; updateToggle(); schedule(); });
+  carousel.addEventListener("pointerenter", event => { if (event.pointerType === "mouse") { hovering = true; schedule(); } });
+  carousel.addEventListener("pointerleave", () => { hovering = false; schedule(); });
+  carousel.addEventListener("focusin", event => {
+    if (event.target !== toggle && !paused) { paused = true; updateToggle(); schedule(); }
+  });
+  document.addEventListener("visibilitychange", schedule);
+  motion.addEventListener("change", event => {
+    if (event.matches) { paused = true; updateToggle(); schedule(); }
+  });
+  [dialog, briefDialog].forEach(item => {
+    item.addEventListener("close", schedule);
+    if ("MutationObserver" in window) new MutationObserver(schedule).observe(item, {attributes: true, attributeFilter: ["open"]});
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(entries => { visible = entries[0].isIntersecting; schedule(); }, {threshold: .15}).observe(carousel);
+  }
+  updateToggle();
+  schedule();
+})();
