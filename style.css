@@ -708,3 +708,17 @@ dialog .secondary:hover{background:#e6f1e5;border-color:#236841;color:#236841}
 @media(max-width:540px){.hero-showcase{padding:12px;border-radius:15px}.showcase-label{font-size:10px}.showcase-heading{margin-bottom:10px}.showcase-caption{padding:10px}.showcase-caption h2{font-size:20px}.showcase-caption p{font-size:11px}.showcase-controls{margin-top:9px}.showcase-dots button{width:22px}.showcase-arrows{gap:5px}#showcase-count{display:none}}
 @media(max-width:350px){.showcase-dots button{width:19px}.showcase-arrows button{width:38px}.showcase-caption h2{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.showcase-slide,.showcase-image img,.showcase-dots button::after{transition:none!important}}
+
+/* Connect experience milestones with a single continuous vertical timeline. */
+.timeline-entry{position:relative;--timeline-marker-offset:45px}
+.timeline-entry:not(:last-child)::before{content:"";position:absolute;left:4px;top:var(--timeline-marker-offset);bottom:calc(-1 * var(--timeline-marker-offset) - 1px);width:2px;background:#a3c8ac;pointer-events:none}
+.timeline-date{position:relative;font-size:13px;font-weight:700;line-height:1.6;color:#3f6047}
+.timeline-point{position:relative;z-index:1;background:#fff;width:10px;height:10px;border-color:#6f9c7d}
+.timeline-point.current{background:#236841;border:0;box-shadow:0 0 0 4px #23684116}
+.timeline-platform{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#80ad8c}
+.timeline-platform:hover{color:#194e30;text-decoration-color:currentColor}
+@media(max-width:780px){
+  .timeline-entry{--timeline-marker-offset:39px}
+  .timeline-content{padding-left:23px}
+  .timeline-date{font-size:12px}
+}
